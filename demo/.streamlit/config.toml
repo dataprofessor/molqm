@@ -1,0 +1,17 @@
+[theme]
+base="dark"
+[theme.dark]
+primaryColor="#43D6BE"
+backgroundColor="#101923"
+secondaryBackgroundColor="#192735"
+textColor="#E7F1F5"
+[theme.light]
+primaryColor="#00796E"
+secondaryBackgroundColor="#F0F6F6"
+textColor="#132F40"
+[server]
+address="127.0.0.1"
+port=8517
+headless=true
+[browser]
+gatherUsageStats=false

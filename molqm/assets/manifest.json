@@ -1,0 +1,48 @@
+{
+  "selection": "Lowest recorded standardized validation RMSE per property",
+  "baseline_source": "0c58dfc6e8c5e806c3bfee159a0d56a998412412",
+  "models": {
+    "dipole_debye": {
+      "leaves": 255,
+      "trees": 11785,
+      "validation_63": 0.718667442048986,
+      "validation_255": 0.7121734283321063
+    },
+    "gap_ev": {
+      "leaves": 255,
+      "trees": 15004,
+      "validation_63": 0.2928820942431305,
+      "validation_255": 0.2889716454483723
+    },
+    "homo_ev": {
+      "leaves": 255,
+      "trees": 14677,
+      "validation_63": 0.37459322474517,
+      "validation_255": 0.36958336739157327
+    },
+    "lumo_ev": {
+      "leaves": 255,
+      "trees": 14998,
+      "validation_63": 0.22375778711009423,
+      "validation_255": 0.22092265908444705
+    },
+    "max_mulliken": {
+      "leaves": 255,
+      "trees": 14767,
+      "validation_63": 0.09667188187863403,
+      "validation_255": 0.0910220667719841
+    },
+    "min_mulliken": {
+      "leaves": 255,
+      "trees": 10562,
+      "validation_63": 0.18289954386409885,
+      "validation_255": 0.17462360251183764
+    },
+    "rel_energy_ev": {
+      "leaves": 63,
+      "trees": 12172,
+      "validation_63": 0.23750401659145393,
+      "validation_255": 0.2384602309907378
+    }
+  }
+}

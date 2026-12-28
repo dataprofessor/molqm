@@ -1,0 +1,39 @@
+<style>
+#molqm-mode {font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:10px;padding:.45rem .8rem;cursor:pointer;display:flex;align-items:center;gap:.6rem;width:100%;justify-content:space-between}
+#molqm-mode:hover {background:color-mix(in srgb,currentColor 6%,transparent)}
+#molqm-mode span {background:#8794a2;width:34px;height:20px;border-radius:14px;padding:3px}
+#molqm-mode span::before {display:block;content:"";background:white;width:14px;height:14px;border-radius:50%}
+#molqm-mode[aria-checked=true] span {background:#008e82}
+#molqm-mode[aria-checked=true] span::before {transform:translateX(14px)}
+</style>
+<button type="button" id="molqm-mode" role="switch" aria-checked="true">Dark mode<span></span></button>
+<script>
+export default function({parentElement}){
+ const btn=parentElement.querySelector("#molqm-mode"), app=document.querySelector('[data-testid="stApp"]');
+ if(!btn||!app)return;
+ const sync=()=>btn.setAttribute('aria-checked',String(parseInt(getComputedStyle(app).backgroundColor.slice(4))<128));
+ sync();
+ window.molqmObserver?.disconnect();
+ window.molqmObserver=new MutationObserver(sync);
+ window.molqmObserver.observe(app,{attributes:true,attributeFilter:['class']});
+ const pref='molqm-color-mode';
+ btn.onclick=()=>{
+   const target=btn.getAttribute('aria-checked')==='true'?'Light':'Dark';
+   const menu=document.querySelector('[data-testid="stMainMenuButton"]');
+   if(!menu)return;
+   if(menu.getAttribute("aria-expanded")!=="true")menu.click();
+   let tries=0;
+   function select(){
+     const choice=document.querySelector('[data-testid="stMainMenuItem-theme-'+target+'"]');
+     if(!choice&&tries++<40)return requestAnimationFrame(select);
+     if(choice){choice.click();localStorage.setItem(pref,target);}
+     if(menu.getAttribute('aria-expanded')==='true')menu.click();
+     btn.focus({preventScroll:true});
+   }
+   requestAnimationFrame(select);
+ };
+ const initial=localStorage.getItem(pref)||'Dark';
+ if((initial==='Dark')!==(btn.getAttribute('aria-checked')==='true'))btn.click();
+ return ()=>window.molqmObserver?.disconnect();
+}
+</script>

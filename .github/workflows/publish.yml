@@ -1,0 +1,64 @@
+name: Build, test and publish molqm
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Check release version
+        if: github.event_name == 'release'
+        run: |
+          python - <<'PY'
+          import os,tomllib
+          v=tomllib.load(open('pyproject.toml','rb'))['project']['version']
+          assert os.environ['GITHUB_REF_NAME']=='v'+v, f'Expected v{v}'
+          PY
+      - name: Build and check wheel
+        run: |
+          python -m pip install build twine
+          python -m build --wheel
+          python -m twine check --strict dist/*.whl
+          sha256sum dist/*.whl
+      - name: Test installed package and offline inference
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip check
+          python -I tests/verify_bundle.py
+          python -I tests/test_explain.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: molqm-wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' && vars.PYPI_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: molqm-wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

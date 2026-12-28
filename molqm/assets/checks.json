@@ -1,0 +1,19 @@
+{
+  "min_mulliken.json": "c6086db8837481418bbef594e77b9348d6dc4062e21a056d30502fab52b2c0a4",
+  "max_mulliken.ubj.zst": "8eaf6f94c2db4f7828f97a923c961e3a4c0ca0740b08e16d14d72d1369b9cb08",
+  "fit_index.npz.zst": "11cdff63e8f2a88d5145d2c5d5c93382e5ec360ac27a86dcf973e0a05d992d38",
+  "max_mulliken.json": "f74684d079c2cfe8179c380e2ce749441d7a5c310e24863311592b7c6fa99140",
+  "lumo_ev.ubj.zst": "46dd0cccdedd94db4b510f30092275cd7630248421c4e711fb396cb1f2358f3d",
+  "min_mulliken.ubj.zst": "3ceef336686cb679fddb78f0bf09d8b17a0bb4fc0f93dbc48a7cb388977731e3",
+  "dipole_debye.ubj.zst": "f51327dea2817bcb98223265d374435bb481a64be5f03a28c7c1f03fa00fc30d",
+  "manifest.json": "1285ef0ce99d601689ccd2623384d3d92f7f472ead86f07e57f5cb982769364a",
+  "rel_energy_ev.json": "032f90da64016f1c20552177294f2adb1757a8da2866b30069b8caa10bce0532",
+  "homo_ev.ubj.zst": "dae9916f5d3cd7d6bb49caa2c11670beaeae94cabdb7e8085f6836a4c52f3af7",
+  "gap_ev.json": "b6b7c5ece3b57776c9bd0146f752dd21dc2a5931994219a3faf93c3b17af6be0",
+  "dipole_debye.json": "ae66e3fcb5846c6f3ab4628a5cf6abd231852af67b3e17748b7e0acb87953089",
+  "preprocessing.json": "99f313ba8a1a87b7335a4a834bfd28610601fa48d6d341481de696ec8c7f918f",
+  "gap_ev.ubj.zst": "632e52f791c51e597522d7c8047e6afa4aedf8d8f68f5949c36ba6b1cf5ca52a",
+  "homo_ev.json": "8c415b01e97ec8742af7a204e0576a8589cfffce766435608aa4a9a6f94f2658",
+  "lumo_ev.json": "4af649f319dfb6dedae54be824b3e40dc7028a2df6afddf1cafb255d097c5f6e",
+  "rel_energy_ev.ubj.zst": "6ecdd66977b0d5cebfd1ae3936e67e2abd625078062f6fb3f0d1b7afead7055d"
+}

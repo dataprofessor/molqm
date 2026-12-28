@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molqm"
+description = "Molecular quantum property prediction with calibrated intervals and TreeSHAP"
+readme = "README.md"
+version = "0.1.0rc5"
+requires-python = ">=3.11"
+dependencies = ["molfp==0.3.7","rdkit==2026.9.1","numpy==2.1.3","xgboost==3.4.1","pandas>=2","zstandard>=0.22"]
+
+[tool.setuptools]
+include-package-data = false
+packages = ["molqm"]
+
+[tool.setuptools.package-data]
+molqm = ["fit_bounds.npz","intervals.json","adaptive.json","similarity.json","assets/*.json","assets/*.zst"]
