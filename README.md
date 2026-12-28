@@ -16,6 +16,21 @@ print(assess("CCO", interval=90))
 print(explain("CCO", property="homo_ev"))
 ```
 
+## Learn molqm in Google Colab
+
+This six-part Data Professor series takes you from your first prediction to offline use. Start with the first two code cells in Part 1 to predict ethanol’s energy gap, or jump straight to any topic. Each notebook includes its own setup, annotated examples and saved outputs.
+
+| Part | Notebook | What you’ll do |
+| --- | --- | --- |
+| 1 | [Getting started with molqm](notebooks/01_Getting_Started_with_molqm.ipynb) | Predict properties for one molecule or a batch and export a CSV. |
+| 2 | [Validate SMILES](notebooks/02_Validate_SMILES.ipynb) | Catch malformed inputs and flag salts for review. |
+| 3 | [Prediction intervals](notebooks/03_Prediction_Intervals.ipynb) | Compare group and adaptive intervals at different coverage levels. |
+| 4 | [Assess reliability](notebooks/04_Assess_Reliability.ipynb) | Use fingerprint similarity and descriptor ranges to spot unfamiliar chemistry. |
+| 5 | [Explain predictions with TreeSHAP](notebooks/05_Explain_with_SHAP.ipynb) | Plot descriptor contributions and reconstruct a HOMO energy prediction. |
+| 6 | [Cache models](notebooks/06_Cache_Models.ipynb) | Download selected models and run predictions offline. |
+
+To run a notebook, download its `.ipynb` file and open it in [Google Colab](https://colab.research.google.com/) using **File → Upload notebook**. A CPU runtime is sufficient.
+
 ## First use
 
 An internet connection is required the first time a model is used. The package retrieves versioned files from [GitHub Releases](https://github.com/dataprofessor/molqm-models/releases/tag/v0.1.0) and verifies SHA-256 before caching. SMILES stay local. One model requires approximately 19–98 MB, all seven about 551 MB. Similarity diagnostics add 36 MB. No model account or token is needed.
