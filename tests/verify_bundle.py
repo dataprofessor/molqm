@@ -9,7 +9,7 @@ sys.addaudithook(offline)
 import molqm,numpy as np
 from molqm._assets import ROOT
 print(molqm.__file__,flush=True)
-assert len(list(ROOT.glob('*.ubj.zst')))==7
+assert len(list(ROOT.glob('*.ubj.zst')))==0
 p=molqm.predict('CCO')
 np.testing.assert_allclose(p.iloc[0,1:].to_numpy(float),[2.013041,9.691477,-7.068805,2.069018,.387919,-.613577,.377931],atol=1e-5)
 for adaptive in [False,True]:

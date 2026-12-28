@@ -1,25 +1,31 @@
 # molqm
 
-Predict seven molecular properties from SMILES using locally bundled XGBoost models trained on PubChemQC data. This research preview includes the compressed models, calibration data and a 950,000-molecule fingerprint index. The wheel is about 587 MB. Inference works offline after installation.
+Predict seven quantum chemical properties from SMILES. The main Python package handles model downloads automatically.
 
-## Local installation
-
-Use Python 3.13 and run `python -m pip install .` in this directory.
+```bash
+python -m pip install molqm
+```
 
 ```python
-from molqm import predict, assess, explain
+from molqm import validate_smiles, predict, assess, explain
 
-print(predict("CCO"))
-print(assess(["CCO", "CC(=O)O"], interval=90))
+print(validate_smiles("CCO"))
+print(predict("CCO", properties=["homo_ev"]))
+print(predict(["CCO", "CC(=O)O"]))
+print(assess("CCO", interval=90))
 print(explain("CCO", property="homo_ev"))
 ```
 
-Energies are in eV, dipole moments in Debye and minimum and maximum Mulliken charges in elementary charge units. Relative energy subtracts atomic references. The energy gap is independently predicted. Dipole accuracy is moderate. Treat predictions for unfamiliar structures, especially phosphorus-containing molecules, with caution. Prediction intervals describe individual properties across comparable molecules. SHAP contributions describe model behavior.
+## First use
 
-To start the demo, install Streamlit 1.69.0, change into demo and run `python -m streamlit run app.py`.
+An internet connection is required the first time a model is used. The package retrieves versioned files from [GitHub Releases](https://github.com/dataprofessor/molqm-models/releases/tag/v0.1.0) and verifies SHA-256 before caching. SMILES stay local. One model requires approximately 19–98 MB, all seven about 551 MB. Similarity diagnostics add 36 MB. No model account or token is needed.
 
-## Release process
+Select any combination of homo_ev, lumo_ev, gap_ev, rel_energy_ev, dipole_debye, min_mulliken and max_mulliken. Cross-property checks run only when their inputs are selected. Energies use eV, dipoles use Debye and charges use elementary charge units.
 
-Pushes to main, pull requests and manual runs build and test the wheel. Only a published GitHub Release with a tag matching the package version and a leading v can publish. Configure PyPI Trusted Publishing with dataprofessor, molqm, publish.yml and environment pypi. After confirming redistribution rights and a sufficient PyPI file limit, set the repository Actions variable PYPI_PUBLISH_ENABLED to true before creating a release. Never commit credentials.
+For disconnected use, call `molqm.prefetch(include_index=True)` while online. View the directory with `molqm.cache_dir()`. Set MOLQM_CACHE_DIR for custom storage or MOLQM_OFFLINE=1 to prevent downloads. Damaged cache entries are replaced on the next online load.
 
-All releases stay in the 0.1.x series. Set PYPI_RELEASE_TAG to the exact authorized tag before enabling publication. The v0.1.0.dev1 prerelease builds only the input validator in preview/. Its tests run on main as well. The full package retains its own version. Disable publication and clear the tag after each release.
+## Interpretation
+
+These estimates use independently trained XGBoost models. Relative energy subtracts atomic references. Accuracy is moderate for dipole moment. Large molecules and phosphorus-containing structures can show substantial errors. Intervals describe individual properties across similar molecules. Adaptive widths are optional. TreeSHAP describes model contributions and cannot establish causality.
+
+Derived from Maho Nakata and Toshiyuki Maeda, [PubChemQC B3LYP/6-31G*//PM6](https://doi.org/10.1021/acs.jcim.3c00899) (2023), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include filtering, feature calculation, energy referencing, model fitting and fingerprint indexing. No endorsement is implied.

@@ -5,12 +5,18 @@ from .domain import validate,nearest,covariates,scale
 from .uncertainty import group
 
 def physical(r,limit):
-    gap=r['lumo_ev']-r['homo_ev']
-    delta=abs(gap-r['gap_ev'])
-    r.update(orbital_gap_ev=gap,gap_discrepancy_ev=delta,
-             unusual_gap_discrepancy=delta>limit,orbital_inversion=gap<0,
-             negative_gap=r['gap_ev']<0,negative_dipole=r['dipole_debye']<0,
-             reversed_charge_extrema=r['min_mulliken']>r['max_mulliken'])
+    if 'gap_ev' in r:
+        r['negative_gap']=r['gap_ev']<0
+    if 'dipole_debye' in r:
+        r['negative_dipole']=r['dipole_debye']<0
+    if {'max_mulliken','min_mulliken'} <= r.keys():
+        r['reversed_charge_extrema']=r['min_mulliken']>r['max_mulliken']
+    if {'homo_ev','lumo_ev'} <= r.keys():
+        gap=r['lumo_ev']-r['homo_ev']
+        r.update(orbital_gap_ev=gap,orbital_inversion=gap<0)
+        if 'gap_ev' in r:
+            delta=abs(gap-r['gap_ev'])
+            r.update(gap_discrepancy_ev=delta,unusual_gap_discrepancy=delta>limit)
 
 def enrich(r,X,diagnostics,adaptive,interval):
     path=Path(__file__).parent
@@ -30,6 +36,7 @@ def enrich(r,X,diagnostics,adaptive,interval):
         z=np.array([covariates(m,n) for (m,_),n in zip(pairs,o)])-spec['center']
         l=str(int(interval))
         for t,a in spec['targets'].items():
+            if t not in r: continue
             w=scale(z,a['coef'])*[a['widths'][g][l] for g in groups]
             r[f'{t}_lo{l}']=r[t]-w
             r[f'{t}_hi{l}']=r[t]+w

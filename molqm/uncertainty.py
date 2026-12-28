@@ -30,6 +30,7 @@ def add_intervals(result,root,level):
     groups=[group(s) for s in result['smiles']]
     result['interval_group']=groups
     for t in q['standard'][str(int(level))]:
+        if t not in result: continue
         radius=np.array([q[g][str(int(level))][t] for g in groups])
         result[f'{t}_lo{int(level)}']=result[t]-radius
         result[f'{t}_hi{int(level)}']=result[t]+radius

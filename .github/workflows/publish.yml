@@ -25,41 +25,24 @@ jobs:
         run: |
           python - <<'PY'
           import os, re, tomllib
-          for path in ['preview/pyproject.toml', 'pyproject.toml']:
-              version = tomllib.load(open(path,'rb'))['project']['version']
-              if not re.fullmatch(r'0[.]1[.][0-9]+(?:(?:[.]dev|a|b|rc|[.]post)[0-9]+)?', version):
-                  raise SystemExit('Only 0.1.x versions are allowed')
-          if os.environ['GITHUB_EVENT_NAME']=='release':
-              if os.environ['GITHUB_REF_NAME'] not in ('v0.1.0.dev1','v'+version):
-                  raise SystemExit('Unexpected release tag')
+          version = tomllib.load(open('pyproject.toml','rb'))['project']['version']
+          if not re.fullmatch(r'0[.]1[.][0-9]+(?:(?:[.]dev|a|b|rc|[.]post)[0-9]+)?', version):
+              raise SystemExit('Only 0.1.x versions are allowed')
+          if os.environ['GITHUB_EVENT_NAME']=='release' and os.environ['GITHUB_REF_NAME']!='v'+version:
+              raise SystemExit('Unexpected release tag')
           PY
-      - name: Build and test the lightweight preview
+      - name: Build and test the single molqm distribution
         run: |
           python -m pip install build twine
-          python -m build --wheel --outdir dist preview
-          python -m twine check --strict dist/*.whl
-          python - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-          wheel, = Path('dist').glob('molqm-0.1.0.dev1-*.whl')
-          assert wheel.stat().st_size < 100000
-          with ZipFile(wheel) as z:
-              assert all(n == 'molqm/__init__.py' or n.startswith('molqm-0.1.0.dev1.dist-info/') for n in z.namelist())
-          PY
-          python -m pip install dist/*.whl
-          python -I tests/preview.py
-          sha256sum dist/*.whl
-      - name: Check full bundle on main and full releases
-        if: github.ref != 'refs/tags/v0.1.0.dev1'
-        run: |
-          mkdir preview-dist
-          mv dist/*.whl preview-dist/
           python -m build --wheel
           python -m twine check --strict dist/*.whl
+          sha256sum dist/*.whl
           python -m pip install dist/*.whl
           python -m pip check
-          python -I tests/verify_bundle.py
-          python -I tests/test_explain.py
+          python -I tests/cache.py
+          python -I -c "import molqm; molqm.prefetch(include_index=True)"
+          MOLQM_OFFLINE=1 python -I tests/verify_bundle.py
+          MOLQM_OFFLINE=1 python -I tests/test_explain.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: molqm-wheel

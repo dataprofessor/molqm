@@ -4,7 +4,7 @@ from .domain import validate
 from .assess import enrich
 from functools import lru_cache
 from pathlib import Path
-from ._assets import ROOT,unpack
+from ._assets import ROOT,unpack,targets,prefetch,cache_dir
 import numpy as np
 import pandas as pd
 from rdkit import Chem
@@ -32,9 +32,10 @@ def _load(root,t):
         raise ValueError(f'Model mismatch for {t}')
     return b,meta
 
-def predict(smiles, *, model_dir=None, diagnostics=False, interval=None, adaptive=False, strict=False):
+def predict(smiles, *, properties=None, model_dir=None, diagnostics=False, interval=None, adaptive=False, strict=False):
     """Return one row per SMILES in input order. Set interval to 80, 90 or 95 for marginal prediction intervals."""
     root=Path(model_dir or os.getenv('MOLQM_MODEL_DIR') or ROOT).resolve()
+    selected=targets(properties)
     items=[smiles] if isinstance(smiles,str) else list(smiles)
     if not items: raise ValueError('Supply at least one SMILES')
     if adaptive and interval is None:
@@ -54,7 +55,7 @@ def predict(smiles, *, model_dir=None, diagnostics=False, interval=None, adaptiv
     result={'smiles':items}
     cols=json.loads((root/'preprocessing.json').read_text())['keep']
     A=np.ascontiguousarray(X[:,cols])
-    for t in json.loads((root/'manifest.json').read_text())['models']:
+    for t in selected:
         b,m=_load(root,t)
         if m['columns']!=cols: raise ValueError('Descriptor order mismatch')
         result[t]=b.inplace_predict(A)*m['sd']+m['mu']
@@ -69,3 +70,19 @@ def assess(smiles, **kwargs):
     """Return point estimates and molecular, physical and similarity diagnostics."""
     return predict(smiles,diagnostics=True,**kwargs)
 from .explanation import explain
+
+from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+from importlib.metadata import version, PackageNotFoundError
+try:
+    __version__ = version("molqm")
+except PackageNotFoundError:
+    __version__ = "uninstalled"
+
+def validate_smiles(smiles):
+    """Check one SMILES and return structural diagnostics and domain warnings."""
+    mol, issues = validate(smiles, 0)
+    return dict(canonical_smiles=Chem.MolToSmiles(mol),
+                formula=CalcMolFormula(mol),
+                heavy_atoms=mol.GetNumHeavyAtoms(),
+                formal_charge=Chem.GetFormalCharge(mol),
+                warnings=issues)
