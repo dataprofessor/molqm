@@ -21,22 +21,41 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
-      - name: Check release version
-        if: github.event_name == 'release'
+      - name: Enforce 0.1.x and verify release tag
         run: |
           python - <<'PY'
-          import os,tomllib
-          v=tomllib.load(open('pyproject.toml','rb'))['project']['version']
-          assert os.environ['GITHUB_REF_NAME']=='v'+v, f'Expected v{v}'
+          import os, re, tomllib
+          for path in ['preview/pyproject.toml', 'pyproject.toml']:
+              version = tomllib.load(open(path,'rb'))['project']['version']
+              if not re.fullmatch(r'0[.]1[.][0-9]+(?:(?:[.]dev|a|b|rc|[.]post)[0-9]+)?', version):
+                  raise SystemExit('Only 0.1.x versions are allowed')
+          if os.environ['GITHUB_EVENT_NAME']=='release':
+              if os.environ['GITHUB_REF_NAME'] not in ('v0.1.0.dev1','v'+version):
+                  raise SystemExit('Unexpected release tag')
           PY
-      - name: Build and check wheel
+      - name: Build and test the lightweight preview
         run: |
           python -m pip install build twine
+          python -m build --wheel --outdir dist preview
+          python -m twine check --strict dist/*.whl
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel, = Path('dist').glob('molqm-0.1.0.dev1-*.whl')
+          assert wheel.stat().st_size < 100000
+          with ZipFile(wheel) as z:
+              assert all(n == 'molqm/__init__.py' or n.startswith('molqm-0.1.0.dev1.dist-info/') for n in z.namelist())
+          PY
+          python -m pip install dist/*.whl
+          python -I tests/preview.py
+          sha256sum dist/*.whl
+      - name: Check full bundle on main and full releases
+        if: github.ref != 'refs/tags/v0.1.0.dev1'
+        run: |
+          mkdir preview-dist
+          mv dist/*.whl preview-dist/
           python -m build --wheel
           python -m twine check --strict dist/*.whl
-          sha256sum dist/*.whl
-      - name: Test installed package and offline inference
-        run: |
           python -m pip install dist/*.whl
           python -m pip check
           python -I tests/verify_bundle.py
@@ -51,7 +70,7 @@ jobs:
 
   publish:
     needs: build
-    if: github.event_name == 'release' && vars.PYPI_PUBLISH_ENABLED == 'true'
+    if: github.event_name == 'release' && vars.PYPI_PUBLISH_ENABLED == 'true' && github.ref_name == vars.PYPI_RELEASE_TAG
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

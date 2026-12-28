@@ -21,3 +21,5 @@ To start the demo, install Streamlit 1.69.0, change into demo and run `python -m
 ## Release process
 
 Pushes to main, pull requests and manual runs build and test the wheel. Only a published GitHub Release with a tag matching the package version and a leading v can publish. Configure PyPI Trusted Publishing with dataprofessor, molqm, publish.yml and environment pypi. After confirming redistribution rights and a sufficient PyPI file limit, set the repository Actions variable PYPI_PUBLISH_ENABLED to true before creating a release. Never commit credentials.
+
+All releases stay in the 0.1.x series. Set PYPI_RELEASE_TAG to the exact authorized tag before enabling publication. The v0.1.0.dev1 prerelease builds only the input validator in preview/. Its tests run on main as well. The full package retains its own version. Disable publication and clear the tag after each release.
