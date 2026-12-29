@@ -4,7 +4,7 @@ molqm estimates seven quantum chemical properties using models trained on PubChe
 
 ## Make one prediction
 
-Use a clean Python 3.11–3.13 environment. The first request downloads the selected model. For the gap model, allow about 98 MB. Your SMILES stay on your computer.
+Use a clean Python 3.12 or 3.13 environment. The first request downloads the selected model. For the gap model, allow about 98 MB. Your SMILES stay on your computer.
 
 ```bash
 python -m pip install molqm

@@ -13,7 +13,7 @@ You can use molqm to compare related molecules, prioritize candidates for a more
 
 ## Quickstart
 
-Start with Python 3.13 in a clean environment. The first example downloads about 98 MB once.
+Start with Python 3.12 or 3.13 in a clean environment. The first example downloads about 98 MB once.
 
 ```bash
 python -m pip install molqm
