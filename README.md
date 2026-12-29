@@ -1,5 +1,10 @@
 # molqm
 
+[![PyPI](https://img.shields.io/pypi/v/molqm.svg)](https://pypi.org/project/molqm/)
+[![Tests](https://github.com/dataprofessor/molqm/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/dataprofessor/molqm/actions/workflows/publish.yml)
+
+[Documentation](https://dataprofessor.github.io/molqm/) · [Tutorials](https://dataprofessor.github.io/molqm/tutorials/) · [Benchmarks](https://dataprofessor.github.io/molqm/benchmarks/) · [API reference](https://dataprofessor.github.io/molqm/api/)
+
 ## What is molqm?
 
 **molqm** is a Python library that estimates seven quantum chemical properties from a molecular structure. Give it a SMILES string such as `CCO` for ethanol, or a list of strings, and it returns a pandas DataFrame with one row per molecule.
@@ -7,6 +12,8 @@
 You can use molqm to compare related molecules, prioritize candidates for a more detailed calculation, or explore which structural features influence a prediction. It uses XGBoost models trained on [PubChemQC](https://doi.org/10.1021/acs.jcim.3c00899) calculations. You can work directly from SMILES without supplying 3D coordinates or running a new density functional theory (DFT) calculation.
 
 ## Quickstart
+
+Start with Python 3.13 in a clean environment. The first example downloads about 98 MB once.
 
 ```bash
 python -m pip install molqm
@@ -19,6 +26,12 @@ print(predict("CCO", properties=["gap_ev"]))
 ```
 
 The model estimates an energy gap of about **9.69 eV** for ethanol. The first call downloads the requested model and caches it for reuse.
+
+## How accurate are the models?
+
+The 1M dataset supplied 950,000 fitting and 50,000 validation molecules. On the random split of 49,983 molecules, the mean absolute error for the HOMO–LUMO gap was **0.193 eV**. On the element split it rose to **0.441 eV**. These retrospective scores compare predictions with PubChemQC calculations.
+
+See [all seven properties across six test splits](https://dataprofessor.github.io/molqm/benchmarks/) for errors, interval coverage, timing and limitations.
 
 ## What are molecular features?
 
@@ -88,14 +101,14 @@ This six-part Data Professor series takes you from your first prediction to offl
 
 | Part | Notebook | What you’ll do |
 | --- | --- | --- |
-| 1 | [Getting started with molqm](notebooks/01_Getting_Started_with_molqm.ipynb) | Predict properties for one molecule or a batch and export a CSV. |
-| 2 | [Validate SMILES](notebooks/02_Validate_SMILES.ipynb) | Catch malformed inputs and flag salts for review. |
-| 3 | [Prediction intervals](notebooks/03_Prediction_Intervals.ipynb) | Compare group and adaptive intervals at different coverage levels. |
-| 4 | [Assess reliability](notebooks/04_Assess_Reliability.ipynb) | Use fingerprint similarity and descriptor ranges to spot unfamiliar chemistry. |
-| 5 | [Explain predictions with TreeSHAP](notebooks/05_Explain_with_SHAP.ipynb) | Plot descriptor contributions and reconstruct a HOMO energy prediction. |
-| 6 | [Cache models](notebooks/06_Cache_Models.ipynb) | Download selected models and run predictions offline. |
+| 1 | [Getting started with molqm](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/01_Getting_Started_with_molqm.ipynb) | Predict properties for one molecule or a batch and export a CSV. |
+| 2 | [Validate SMILES](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/02_Validate_SMILES.ipynb) | Catch malformed inputs and flag salts for review. |
+| 3 | [Prediction intervals](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/03_Prediction_Intervals.ipynb) | Compare group and adaptive intervals at different coverage levels. |
+| 4 | [Assess reliability](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/04_Assess_Reliability.ipynb) | Use fingerprint similarity and descriptor ranges to spot unfamiliar chemistry. |
+| 5 | [Explain predictions with TreeSHAP](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/05_Explain_with_SHAP.ipynb) | Plot descriptor contributions and reconstruct a HOMO energy prediction. |
+| 6 | [Cache models](https://colab.research.google.com/github/dataprofessor/molqm/blob/main/notebooks/06_Cache_Models.ipynb) | Download selected models and run predictions offline. |
 
-To run a notebook, download its `.ipynb` file and open it in [Google Colab](https://colab.research.google.com/) using **File → Upload notebook**. A CPU runtime is sufficient.
+Each link opens directly in Google Colab. You can also [browse the notebook files](https://github.com/dataprofessor/molqm/tree/main/notebooks). A CPU runtime is sufficient.
 
 ## First use
 

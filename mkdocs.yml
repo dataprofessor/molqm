@@ -1,0 +1,39 @@
+site_name: molqm
+site_description: Predict molecular properties from SMILES with Python
+site_url: https://dataprofessor.github.io/molqm/
+repo_url: https://github.com/dataprofessor/molqm
+repo_name: dataprofessor/molqm
+theme:
+  name: material
+  icon:
+    logo: material/molecule
+  palette:
+    - scheme: default
+      primary: blue
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: black
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.top
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+nav:
+  - Getting started: index.md
+  - Six Colab tutorials: tutorials.md
+  - From SMILES to properties: science.md
+  - Uncertainty and reliability: reliability.md
+  - Model benchmarks: benchmarks.md
+  - Python API: api.md
+  - Offline use and troubleshooting: offline.md
