@@ -13,6 +13,7 @@ assert molqm.validate_smiles('CCO')['formula']=='C2H6O'
 calls=[]
 def serve(url,timeout):
     name=url.split('/')[-1]
+    assert url == f"https://github.com/dataprofessor/molqm/releases/download/v0.1.0/{name}"
     calls.append(name)
     stream=(src/name).open('rb')
     stream.geturl=lambda:url

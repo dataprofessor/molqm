@@ -99,7 +99,7 @@ To run a notebook, download its `.ipynb` file and open it in [Google Colab](http
 
 ## First use
 
-An internet connection is required the first time a model is used. The package retrieves versioned files from [GitHub Releases](https://github.com/dataprofessor/molqm-models/releases/tag/v0.1.0) and verifies SHA-256 before caching. SMILES stay local. One model requires approximately 19–98 MB, all seven about 551 MB. Similarity diagnostics add 36 MB. No model account or token is needed.
+An internet connection is required the first time a model is used. The package retrieves versioned files from [GitHub Releases](https://github.com/dataprofessor/molqm/releases/tag/v0.1.0) and verifies SHA-256 before caching. The [checksum list](https://github.com/dataprofessor/molqm/releases/download/v0.1.0/molqm-SHA256SUMS) covers seven XGBoost models and a fingerprint index for 950,000 fitting molecules. Package version 0.1.0 continues to use the [original mirror](https://github.com/dataprofessor/molqm-models/releases/tag/v0.1.0) for the same files. SMILES stay local. One model requires approximately 19–98 MB, all seven about 551 MB. Similarity diagnostics add 36 MB. No model account or token is needed.
 
 For disconnected use, call `molqm.prefetch(include_index=True)` while online. View the directory with `molqm.cache_dir()`. Set MOLQM_CACHE_DIR for custom storage or MOLQM_OFFLINE=1 to prevent downloads. Damaged cache entries are replaced on the next online load.
 

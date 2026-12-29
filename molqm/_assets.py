@@ -11,7 +11,7 @@ from platformdirs import user_cache_path
 import zstandard
 
 ROOT = Path(__file__).resolve().with_name('assets')
-BASE = 'https://github.com/dataprofessor/molqm-models/releases/download/v0.1.0'
+BASE = 'https://github.com/dataprofessor/molqm/releases/download/v0.1.0'
 
 @lru_cache(maxsize=1)
 def checks():
